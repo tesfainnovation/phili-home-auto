@@ -946,7 +946,7 @@
           <div class="area-grid">
             <div class="area-item">
               <strong>Primary Service Area</strong>
-              <span>City / Area — Update before launch</span>
+              <span>City / Area — Update later</span>
             </div>
             <div class="area-item">
               <strong>Nearby Neighborhoods</strong>
@@ -954,7 +954,7 @@
             </div>
             <div class="area-item">
               <strong>Garage / Shop Bay</strong>
-              <span>Address — Update before launch</span>
+              <span>Address — Update later</span>
             </div>
             <div class="area-item">
               <strong>Free Estimation</strong>
@@ -1043,8 +1043,15 @@
                 </div>
 
                 <div class="form-field">
-                  <label for="client-location">City / Neighborhood or Garage Visit *</label>
-                  <input id="client-location" name="location" type="text" placeholder="e.g., Local area or Garage drop-off" required />
+                  <label for="client-location">Address / Service Area *</label>
+                  <!-- TODO: Update dropdown options with real addresses or service areas -->
+                  <select id="client-location" name="location" required>
+                    <option value="">Select an address or area...</option>
+                    <option value="Garage / Shop Address (Update Later)">Garage / Shop Address (Update Later)</option>
+                    <option value="Home Visit - Primary Area (Update Later)">Home Visit - Primary Area (Update Later)</option>
+                    <option value="Home Visit - Nearby Area (Update Later)">Home Visit - Nearby Area (Update Later)</option>
+                    <option value="Custom Address (Update Later)">Custom Address (Update Later)</option>
+                  </select>
                   <span class="field-error" id="error-location"></span>
                 </div>
 
@@ -1175,7 +1182,7 @@
         location: {
           input: document.getElementById("client-location"),
           error: document.getElementById("error-location"),
-          message: "Please enter your area or garage visit details."
+          message: "Please choose an address or service area."
         },
         service: {
           input: document.getElementById("client-service"),
@@ -1252,7 +1259,7 @@
         confirmationSummary.innerHTML =
           "<div><strong>Name:</strong> " + escapeHtml(data.name) + "</div>" +
           "<div><strong>Phone:</strong> " + escapeHtml(data.phone) + "</div>" +
-          "<div><strong>Location / Visit:</strong> " + escapeHtml(data.location) + "</div>" +
+          "<div><strong>Address / Area:</strong> " + escapeHtml(data.location) + "</div>" +
           "<div><strong>Service:</strong> " + escapeHtml(data.service) + "</div>" +
           "<div><strong>Details:</strong> " + escapeHtml(data.notes) + "</div>";
 
@@ -1281,7 +1288,7 @@
         demoBtn.addEventListener("click", function () {
           fields.name.input.value = "Alex Morgan";
           fields.phone.input.value = "(555) 555-0192";
-          fields.location.input.value = "Local area / Shop visit";
+          fields.location.input.value = "Garage / Shop Address (Update Later)";
           fields.service.input.value = "Brakes, Lights & Diagnostics";
           fields.notes.input.value = "Check front brake pads, replace a turn signal bulb, and fix a sticking door latch.";
 
