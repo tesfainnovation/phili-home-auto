@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phili | Home Handyman & Auto Garage Mechanic — Free Estimation</title>
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-accent-soft: #fff7ed;
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --accent-ring: rgba(234, 88, 12, 0.22);
+      --navy: #1e293b;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+      --success-ink: #14532d;
+      --error-bg: #fef2f2;
+      --error-border: #fca5a5;
+      --error-ink: #991b1b;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --container-max: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink-primary);
+      background-color: var(--bg-canvas);
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 72px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      display: block;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink-primary);
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px var(--accent-ring);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--ink-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-accent-soft);
+      border: 1px solid #fed7aa;
+      color: var(--accent-hover);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      color: var(--ink-primary);
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.12;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: clamp(24px, 3.5vw, 34px);
+      line-height: 1.2;
+      font-weight: 750;
+    }
+
+    h3 {
+      font-size: 18px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .lead {
+      margin: 14px 0 0;
+      font-size: 17px;
+      color: var(--ink-secondary);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-main {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .free-est-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .free-est-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fb923c;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .mini-stat {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink-primary);
+    }
+
+    .mini-stat span {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .workshop-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .workbench-diagram {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .workbench-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tool-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tool-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .check-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg-accent-soft);
+      color: var(--accent-hover);
+      font-weight: 800;
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .service-num {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-hover);
+      background: var(--bg-accent-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .service-card.more-card {
+      background: var(--bg-accent-soft);
+      border: 1px dashed var(--accent);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .inline-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-hover);
+    }
+
+    .inline-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Service Area */
+    .area-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .area-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .area-item {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .area-item strong {
+      display: block;
+      font-size: 15px;
+      color: var(--ink-primary);
+    }
+
+    .area-item span {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .area-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* How It Works */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .step-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .step-card p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .steps-cta {
+      margin-top: 24px;
+    }
+
+    /* Quote Form */
+    .quote-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .quote-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-ring);
+      outline: none;
+    }
+
+    .field-error {
+      min-height: 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--error-ink);
+    }
+
+    .form-alert {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error-ink);
+    }
+
+    .form-alert.is-visible {
+      display: block;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .confirmation-card {
+      display: none;
+      background: var(--success-bg);
+      border: 2px solid var(--success-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      color: var(--success-ink);
+    }
+
+    .confirmation-card.is-visible {
+      display: block;
+    }
+
+    .confirmation-card h3 {
+      color: var(--success-ink);
+      margin-bottom: 6px;
+    }
+
+    .confirmation-summary {
+      margin: 14px 0 18px;
+      padding: 14px;
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      color: var(--ink-primary);
+      display: grid;
+      gap: 6px;
+    }
+
+    .quote-side {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quote-side h3 {
+      margin-bottom: 10px;
+    }
+
+    .quote-side p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-light);
+      padding: 40px 0 28px;
+      margin-top: 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 18px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    @media (min-width: 640px) {
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .form-field.full-width {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (min-width: 860px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.35fr 0.9fr;
+      }
+
+      .quote-layout {
+        grid-template-columns: 1.4fr 0.8fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header .brand-sub,
+      header .sub,
+      header small,
+      header p,
+      header nav,
+      header .btn-secondary,
+      header a:not(:first-of-type):not(.btn-primary) {
+        display: none !important;
+      }
+
+      header .brand-title,
+      header .brand-name,
+      header strong,
+      header span {
+        white-space: nowrap;
+        font-size: 16px !important;
+      }
+
+      header .btn,
+      header a.btn-primary,
+      header a[href^="tel"] {
+        padding: 8px 12px !important;
+        font-size: 13px !important;
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Phili Home & Auto Garage">
+        <span class="brand-badge" aria-hidden="true">PH</span>
+        <span>
+          <span class="brand-name">Phili</span>
+          <span class="brand-sub">Home Handyman & Auto Garage</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#services">Services</a>
+        <a href="#service-area">Service Area</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#quote-form">Free Quote</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- TODO: Replace with client's real phone number -->
+        <a href="tel:+15555550100" class="btn btn-secondary">Call Now</a>
+        <a href="#quote-form" class="btn btn-primary">Get a Free Quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-main">
+          <div class="free-est-pill">
+            <span class="free-est-dot" aria-hidden="true"></span>
+            Upfront Pricing • Home Handyman & Auto Garage Repairs
+          </div>
+          <!-- TODO: Update city/area once finalized -->
+          <h1>Reliable Home Handyman & Auto Garage Mechanic</h1>
+          <p class="lead">
+            Practical home repairs and hands-on auto garage maintenance under one roof.
+            We review the scope and provide a <strong>clear, upfront estimate</strong> before work begins.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#quote-form" class="btn btn-primary">Get a Free Quote</a>
+            <!-- TODO: Replace with client's real phone number -->
+            <a href="tel:+15555550100" class="btn btn-secondary">Call Now</a>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="mini-stat">
+              <strong>Free Estimation</strong>
+              <span>Upfront quotes before work starts</span>
+            </div>
+            <div class="mini-stat">
+              <strong>Home & Garage</strong>
+              <span>Repairs, installs & car upkeep</span>
+            </div>
+            <div class="mini-stat">
+              <strong>Straight Talk</strong>
+              <span>Clear updates & tidy finish</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="workshop-card" aria-label="Shop & Toolkit Overview">
+          <div>
+            <span class="eyebrow">Shop & Toolkit</span>
+            <h2>Equipped for Home Repairs & Garage Work</h2>
+            <p class="lead" style="font-size: 15px; margin-top: 8px;">
+              Ready for everyday household fixes, installations, and routine auto maintenance with careful attention to detail.
+            </p>
+          </div>
+
+          <div class="workbench-diagram">
+            <div class="workbench-top">
+              <span>Shop & Tool Bench</span>
+              <span>Phili</span>
+            </div>
+            <div class="tool-chip-list">
+              <span class="tool-chip">Diagnostic & Meter</span>
+              <span class="tool-chip">Brake & Service Tools</span>
+              <span class="tool-chip">Level & Stud Finder</span>
+              <span class="tool-chip">Drywall & Hardware</span>
+              <span class="tool-chip">Clean Shop & Floor Care</span>
+            </div>
+          </div>
+
+          <ul class="checklist">
+            <li>
+              <span class="check-mark" aria-hidden="true">✓</span>
+              <span><strong>Free Estimation</strong> before committing to repair work</span>
+            </li>
+            <li>
+              <span class="check-mark" aria-hidden="true">✓</span>
+              <span>Clear explanation of needed parts and labor scope</span>
+            </li>
+            <li>
+              <span class="check-mark" aria-hidden="true">✓</span>
+              <span>Careful workmanship in your home or garage</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Services</span>
+          <h2>Home Handyman & Auto Garage Services</h2>
+          <p class="lead">
+            Six core categories covering both household repairs and garage vehicle maintenance.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-num">01 • Auto</span>
+            <h3>Oil Changes & Routine Maintenance</h3>
+            <p>Scheduled oil and filter service, fluid checks, belts, spark plugs, and everyday vehicle upkeep.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-num">02 • Auto</span>
+            <h3>Brakes, Lights & Diagnostics</h3>
+            <p>Brake pad and rotor service, exterior bulb replacements, warning-light checks, and mechanical troubleshooting.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-num">03 • Home</span>
+            <h3>Drywall, Doors & Hardware</h3>
+            <p>Patching wall damage, aligning doors, replacing hinges, locks, handlesets, and cabinet hardware.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-num">04 • Home</span>
+            <h3>Fixtures, Assembly & Trim</h3>
+            <p>Installing light fixtures, ceiling fans, shelving, furniture assembly, blinds, and minor caulking.</p>
+          </article>
+
+          <article class="service-card">
+            <span class="service-num">05 • Home & Garage</span>
+            <h3>Minor Plumbing & Electrical</h3>
+            <p>Faucets, supply lines, switches, outlets, and practical repairs around the house or shop.</p>
+          </article>
+
+          <article class="service-card more-card">
+            <div>
+              <span class="service-num">06 • Extra</span>
+              <h3>Custom Home & Auto Repairs</h3>
+            </div>
+            <a href="#quote-form" class="inline-link">Request a Free Quote for Your Job →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Area Section -->
+    <section id="service-area">
+      <div class="container">
+        <div class="area-panel">
+          <div class="section-header" style="margin-bottom: 0;">
+            <span class="eyebrow">Service Area & Location</span>
+            <h2>Local Service & Garage Appointments</h2>
+            <p class="lead">
+              <!-- TODO: Replace with client's actual city, neighborhoods, and shop address -->
+              Update this section with your client's city, service neighborhoods, and garage address once confirmed.
+            </p>
+          </div>
+
+          <div class="area-grid">
+            <div class="area-item">
+              <strong>Primary Service Area</strong>
+              <span>City / Area — Update before launch</span>
+            </div>
+            <div class="area-item">
+              <strong>Nearby Neighborhoods</strong>
+              <span>Surrounding streets & local zones</span>
+            </div>
+            <div class="area-item">
+              <strong>Garage / Shop Bay</strong>
+              <span>Address — Update before launch</span>
+            </div>
+            <div class="area-item">
+              <strong>Free Estimation</strong>
+              <span>Upfront quote before work begins</span>
+            </div>
+          </div>
+
+          <div class="area-footer-bar">
+            <span style="font-size: 14px; font-weight: 600; color: var(--ink-secondary);">
+              Have a home repair or car issue? Send the details for a Free Estimation.
+            </span>
+            <a href="#quote-form" class="btn btn-primary">Check Availability & Get Free Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">How It Works</span>
+          <h2>Simple Three-Step Process</h2>
+          <p class="lead">
+            Clear steps from your first message to a completed home or auto repair.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-badge">1</span>
+            <h3>Request Free Estimation</h3>
+            <p>Share what your home or vehicle needs using the quote form or by calling directly.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-badge">2</span>
+            <h3>Review Scope & Quote</h3>
+            <p>We review the issue, parts needed, and clear estimate before starting repairs.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-badge">3</span>
+            <h3>Dependable Completion</h3>
+            <p>Work is completed carefully with honest communication and a clean finish.</p>
+          </div>
+        </div>
+
+        <div class="steps-cta">
+          <a href="#quote-form" class="btn btn-primary">Start Your Free Estimation</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote Form Section -->
+    <section id="quote-form">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Free Quote & Estimate</span>
+          <h2>Request Your Free Estimation</h2>
+          <p class="lead">
+            Tell us a few quick details about your home or car repair and we will follow up with an estimate.
+          </p>
+        </div>
+
+        <div class="quote-layout">
+          <div class="quote-card">
+            <div id="form-alert" class="form-alert" role="alert" aria-live="polite"></div>
+
+            <!-- TODO: Replace email in action and _next URL with client's live details -->
+            <form id="phili-quote-form" action="https://formsubmit.co/YOUR_CLIENT_EMAIL_HERE" method="POST" novalidate>
+              <input type="hidden" name="_subject" value="New Quote Request - Phili (Home & Auto)" />
+              <input type="hidden" name="_next" value="https://example.com/" />
+
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="client-name">Your Name *</label>
+                  <input id="client-name" name="name" type="text" placeholder="Jordan Taylor" required />
+                  <span class="field-error" id="error-name"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="client-phone">Phone Number *</label>
+                  <input id="client-phone" name="phone" type="tel" placeholder="(555) 555-0148" required />
+                  <span class="field-error" id="error-phone"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="client-location">City / Neighborhood or Garage Visit *</label>
+                  <input id="client-location" name="location" type="text" placeholder="e.g., Local area or Garage drop-off" required />
+                  <span class="field-error" id="error-location"></span>
+                </div>
+
+                <div class="form-field">
+                  <label for="client-service">Service Needed *</label>
+                  <select id="client-service" name="service" required>
+                    <option value="">Select a service...</option>
+                    <option value="Oil Changes & Routine Maintenance">Oil Changes & Routine Maintenance</option>
+                    <option value="Brakes, Lights & Diagnostics">Brakes, Lights & Diagnostics</option>
+                    <option value="Drywall, Doors & Hardware">Drywall, Doors & Hardware</option>
+                    <option value="Fixtures, Assembly & Trim">Fixtures, Assembly & Trim</option>
+                    <option value="Minor Plumbing & Electrical">Minor Plumbing & Electrical</option>
+                    <option value="Custom Home & Auto Repairs">Custom Home & Auto Repairs</option>
+                  </select>
+                  <span class="field-error" id="error-service"></span>
+                </div>
+
+                <div class="form-field full-width">
+                  <label for="client-notes">Project or Vehicle Details *</label>
+                  <textarea id="client-notes" name="notes" rows="4" placeholder="Describe the home repair or vehicle make/model/issue so we can prepare a Free Estimation..." required></textarea>
+                  <span class="field-error" id="error-notes"></span>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="submit-quote-btn" class="btn btn-primary">Get My Free Quote</button>
+                <button type="button" id="demo-quote-btn" class="btn btn-secondary">Test Demo Submission</button>
+              </div>
+            </form>
+
+            <div id="quote-confirmation" class="confirmation-card" role="status" aria-live="polite">
+              <h3>Free Estimation Request Received</h3>
+              <p id="confirmation-status-text" style="margin: 0; font-size: 14px;">
+                Thank you! Your request has been recorded for Phili.
+              </p>
+              <div id="confirmation-summary" class="confirmation-summary"></div>
+              <button type="button" id="reset-quote-btn" class="btn btn-secondary">Submit Another Quote</button>
+            </div>
+          </div>
+
+          <aside class="quote-side" aria-label="Direct Contact & Free Estimation Details">
+            <h3>Prefer to Call or Text?</h3>
+            <p>
+              Reach out directly for a quick question about home repairs, auto garage availability, or a Free Estimation.
+            </p>
+            <div style="display: grid; gap: 10px; margin-bottom: 16px;">
+              <!-- TODO: Replace with client's real phone number -->
+              <a href="tel:+15555550100" class="btn btn-secondary">Call (555) 555-0100</a>
+            </div>
+            <ul class="checklist">
+              <li>
+                <span class="check-mark" aria-hidden="true">✓</span>
+                <span>No obligation for a Free Estimation</span>
+              </li>
+              <li>
+                <span class="check-mark" aria-hidden="true">✓</span>
+                <span>Home handyman & auto mechanic support</span>
+              </li>
+              <li>
+                <span class="check-mark" aria-hidden="true">✓</span>
+                <span>Clear communication before work begins</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-size: 16px; color: var(--ink-primary);">Phili</strong>
+          <p style="margin: 8px 0 0; font-size: 14px; color: var(--ink-secondary);">
+            Home handyman repairs and auto garage mechanic services with a Free Estimation before work starts.
+          </p>
+        </div>
+
+        <div>
+          <strong style="font-size: 14px; color: var(--ink-primary);">Quick Links</strong>
+          <ul class="footer-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#service-area">Service Area</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#quote-form">Request a Free Quote</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <strong style="font-size: 14px; color: var(--ink-primary);">Contact & Address</strong>
+          <ul class="footer-links">
+            <!-- TODO: Replace address and phone number before handoff -->
+            <li>Address / Area — Update later</li>
+            <li><a href="tel:+15555550100">(555) 555-0100</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Phili. All rights reserved.</span>
+        <span>Home Handyman & Auto Garage</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById("phili-quote-form");
+      const alertBox = document.getElementById("form-alert");
+      const confirmationBox = document.getElementById("quote-confirmation");
+      const confirmationStatusText = document.getElementById("confirmation-status-text");
+      const confirmationSummary = document.getElementById("confirmation-summary");
+      const resetBtn = document.getElementById("reset-quote-btn");
+      const demoBtn = document.getElementById("demo-quote-btn");
+
+      const fields = {
+        name: {
+          input: document.getElementById("client-name"),
+          error: document.getElementById("error-name"),
+          message: "Please enter your name."
+        },
+        phone: {
+          input: document.getElementById("client-phone"),
+          error: document.getElementById("error-phone"),
+          message: "Please enter a valid phone number."
+        },
+        location: {
+          input: document.getElementById("client-location"),
+          error: document.getElementById("error-location"),
+          message: "Please enter your area or garage visit details."
+        },
+        service: {
+          input: document.getElementById("client-service"),
+          error: document.getElementById("error-service"),
+          message: "Please choose the service you need."
+        },
+        notes: {
+          input: document.getElementById("client-notes"),
+          error: document.getElementById("error-notes"),
+          message: "Please share a short description of your project or vehicle."
+        }
+      };
+
+      function clearFieldError(key) {
+        const field = fields[key];
+        if (!field) return;
+        field.error.textContent = "";
+        field.input.removeAttribute("aria-invalid");
+      }
+
+      function setFieldError(key, msg) {
+        const field = fields[key];
+        if (!field) return;
+        field.error.textContent = msg;
+        field.input.setAttribute("aria-invalid", "true");
+      }
+
+      function validateForm() {
+        let isValid = true;
+        let firstInvalid = null;
+
+        Object.keys(fields).forEach(function (key) {
+          const val = fields[key].input.value.trim();
+          clearFieldError(key);
+
+          if (!val) {
+            setFieldError(key, fields[key].message);
+            isValid = false;
+            if (!firstInvalid) firstInvalid = fields[key].input;
+          } else if (key === "phone") {
+            const digitsOnly = val.replace(/\D/g, "");
+            if (digitsOnly.length < 7) {
+              setFieldError(key, "Please enter at least 7 digits for your phone number.");
+              isValid = false;
+              if (!firstInvalid) firstInvalid = fields[key].input;
+            }
+          }
+        });
+
+        if (!isValid) {
+          alertBox.textContent = "Please complete all required fields highlighted below.";
+          alertBox.classList.add("is-visible");
+          if (firstInvalid) firstInvalid.focus();
+        } else {
+          alertBox.textContent = "";
+          alertBox.classList.remove("is-visible");
+        }
+
+        return isValid;
+      }
+
+      Object.keys(fields).forEach(function (key) {
+        fields[key].input.addEventListener("input", function () {
+          clearFieldError(key);
+          alertBox.classList.remove("is-visible");
+        });
+      });
+
+      function showConfirmation(data, isDemo) {
+        confirmationStatusText.textContent = isDemo
+          ? "Demo preview only: no live email was sent."
+          : "Thank you! Your Free Estimation request has been submitted.";
+
+        confirmationSummary.innerHTML =
+          "<div><strong>Name:</strong> " + escapeHtml(data.name) + "</div>" +
+          "<div><strong>Phone:</strong> " + escapeHtml(data.phone) + "</div>" +
+          "<div><strong>Location / Visit:</strong> " + escapeHtml(data.location) + "</div>" +
+          "<div><strong>Service:</strong> " + escapeHtml(data.service) + "</div>" +
+          "<div><strong>Details:</strong> " + escapeHtml(data.notes) + "</div>";
+
+        form.style.display = "none";
+        confirmationBox.classList.add("is-visible");
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&")
+          .replace(/</g, "<")
+          .replace(/>/g, ">")
+          .replace(/"/g, """)
+          .replace(/'/g, "'");
+      }
+
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          if (!validateForm()) {
+            e.preventDefault();
+          }
+        });
+      }
+
+      if (demoBtn) {
+        demoBtn.addEventListener("click", function () {
+          fields.name.input.value = "Alex Morgan";
+          fields.phone.input.value = "(555) 555-0192";
+          fields.location.input.value = "Local area / Shop visit";
+          fields.service.input.value = "Brakes, Lights & Diagnostics";
+          fields.notes.input.value = "Check front brake pads, replace a turn signal bulb, and fix a sticking door latch.";
+
+          if (validateForm()) {
+            showConfirmation({
+              name: fields.name.input.value.trim(),
+              phone: fields.phone.input.value.trim(),
+              location: fields.location.input.value.trim(),
+              service: fields.service.input.value.trim(),
+              notes: fields.notes.input.value.trim()
+            }, true);
+          }
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", function () {
+          confirmationBox.classList.remove("is-visible");
+          form.reset();
+          Object.keys(fields).forEach(clearFieldError);
+          alertBox.classList.remove("is-visible");
+          form.style.display = "block";
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
